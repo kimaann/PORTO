@@ -1,0 +1,598 @@
+:root {
+  --bg-primary: #091018;
+  --accent-teal: #2de2c1;
+  --text-light: #ffffff;
+  --nav-bg: rgba(9, 16, 24, 0.84);
+  --nav-border: rgba(45, 226, 193, 0.22);
+  --max-canvas: 1440px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-light);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  touch-action: pan-x pan-y;
+}
+
+body {
+  background-color: var(--bg-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  touch-action: pan-x pan-y;
+}
+
+/* Full-page subtle thin lightning background */
+.lightning-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Main seamless vertical stack */
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: transparent;
+}
+
+.portfolio-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background-color: transparent;
+  scroll-margin-top: 64px;
+}
+
+#home {
+  scroll-margin-top: 0;
+}
+
+@keyframes heroPopUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#home .section-frame {
+  animation: heroPopUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.section-frame {
+  position: relative;
+  width: 100%;
+  max-width: var(--max-canvas);
+  line-height: 0;
+}
+
+.section-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  #home .section-frame {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Floating sticky navbar (visible after scrolling past hero header) */
+.floating-nav {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translate(-50%, -120%);
+  opacity: 0;
+  z-index: 100;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  pointer-events: none;
+  max-width: calc(100vw - 24px);
+}
+
+.floating-nav.is-shown {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.floating-nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--nav-bg);
+  border: 1px solid var(--nav-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.floating-nav__inner::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-link {
+  font-family: "Anton", sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent-teal);
+}
+
+.nav-link.active {
+  background-color: var(--accent-teal);
+  color: #091018;
+}
+
+/* Interactive PORTOFOLIO cursor-spotlight vanish-to-outline effect */
+.porto-solid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  --mx: 50%;
+  --my: 54%;
+}
+
+.character-wrap {
+  position: absolute;
+  left: 15.07%;
+  top: 18.67%;
+  width: 28.61%;
+  height: 81.33%;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero-character-stroke,
+.hero-character {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero-character-stroke {
+  opacity: 0.92;
+}
+
+.home-foreground {
+  position: relative;
+  z-index: 3;
+}
+
+.porto-hover-zone {
+  position: absolute;
+  left: 7.5%;
+  top: 47.5%;
+  width: 85%;
+  height: 15%;
+  z-index: 4;
+}
+
+#home .section-frame.is-porto-hovered .porto-solid {
+  -webkit-mask-image: radial-gradient(
+    circle clamp(65px, 8.5vw, 125px) at var(--mx) var(--my),
+    transparent 0%,
+    transparent 48%,
+    rgba(0, 0, 0, 0.45) 74%,
+    #000 100%
+  );
+  mask-image: radial-gradient(
+    circle clamp(65px, 8.5vw, 125px) at var(--mx) var(--my),
+    transparent 0%,
+    transparent 48%,
+    rgba(0, 0, 0, 0.45) 74%,
+    #000 100%
+  );
+}
+
+/* Clickable hotspots aligned with the baked-in navbar in HOME.png (1440x900) */
+.hero-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hotspot {
+  position: absolute;
+  top: 1.5%;
+  height: 4.5%;
+  pointer-events: auto;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.hotspot:hover,
+.hotspot:focus-visible {
+  background-color: rgba(45, 226, 193, 0.14);
+  outline: 1px solid rgba(45, 226, 193, 0.5);
+}
+
+.hotspot--home {
+  left: 18%;
+  width: 5.5%;
+}
+
+.hotspot--about {
+  left: 30%;
+  width: 7%;
+}
+
+.hotspot--project {
+  left: 43.5%;
+  width: 6.5%;
+}
+
+.hotspot--publication {
+  left: 55.8%;
+  width: 9%;
+}
+
+.hotspot--organizational {
+  left: 71%;
+  width: 11%;
+}
+
+/* Clickable hotspots aligned with GitHub & Live Demo links in PROJECT.svg (1440x1326) */
+.project-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.project-hotspot {
+  position: absolute;
+  height: 2.1%;
+  pointer-events: auto;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-hotspot:hover,
+.project-hotspot:focus-visible {
+  background-color: rgba(45, 226, 193, 0.14);
+  box-shadow: 0 0 12px rgba(45, 226, 193, 0.3);
+  outline: 1px solid rgba(45, 226, 193, 0.55);
+}
+
+.project-hotspot--sungai-github {
+  left: 13%;
+  top: 44.1%;
+  width: 3.5%;
+}
+
+.project-hotspot--kopiku-github {
+  left: 54.7%;
+  top: 44.1%;
+  width: 3.5%;
+}
+
+.project-hotspot--sbox-github {
+  left: 13%;
+  top: 86.7%;
+  width: 3.5%;
+}
+
+.project-hotspot--sbox-demo {
+  left: 17%;
+  top: 86.7%;
+  width: 4.8%;
+}
+
+.project-hotspot--prediksi-github {
+  left: 54.7%;
+  top: 80.7%;
+  width: 3.5%;
+}
+
+.project-hotspot--prediksi-demo {
+  left: 58.7%;
+  top: 80.7%;
+  width: 4.8%;
+}
+
+/* Clickable hotspots aligned with View links in PUBLICATION.svg (1440x293) */
+.publication-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.publication-hotspot {
+  position: absolute;
+  top: 71.5%;
+  height: 9%;
+  width: 2.7%;
+  pointer-events: auto;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.publication-hotspot:hover,
+.publication-hotspot:focus-visible {
+  background-color: rgba(45, 226, 193, 0.14);
+  box-shadow: 0 0 12px rgba(45, 226, 193, 0.3);
+  outline: 1px solid rgba(45, 226, 193, 0.55);
+}
+
+.publication-hotspot--tokopedia {
+  left: 7.8%;
+}
+
+.publication-hotspot--phone-addiction {
+  left: 61.3%;
+}
+
+/* Lightweight hover card overlays (no duplicate SVGs, 60fps box-shadow) */
+.card-box {
+  position: absolute;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  z-index: 2;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    background-color 0.28s ease;
+}
+
+.card-box:hover {
+  transform: translateY(-5px) scale(1.012);
+  border-color: rgba(45, 133, 212, 0.55);
+  background-color: rgba(45, 133, 212, 0.06);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5),
+    0 0 22px rgba(45, 133, 212, 0.28);
+}
+
+.card-box--sungai {
+  left: 12.22%;
+  top: 13.73%;
+  width: 33.13%;
+  height: 33.94%;
+}
+
+.card-box--kopiku {
+  left: 54.03%;
+  top: 13.73%;
+  width: 33.68%;
+  height: 33.94%;
+}
+
+.card-box--sbox {
+  left: 11.32%;
+  top: 52.64%;
+  width: 34.93%;
+  height: 37.78%;
+}
+
+.card-box--prediksi {
+  left: 53.68%;
+  top: 52.64%;
+  width: 34.03%;
+  height: 37.78%;
+}
+
+.card-box--tokopedia {
+  left: 7.36%;
+  top: 39.59%;
+  width: 31.74%;
+  height: 45.39%;
+  border-radius: 12px;
+}
+
+.card-box--phone-addiction {
+  left: 60.9%;
+  top: 39.59%;
+  width: 31.74%;
+  height: 45.39%;
+  border-radius: 12px;
+}
+
+.card-box--screenshot {
+  left: 24.31%;
+  top: 15.01%;
+  width: 51.32%;
+  height: 15.81%;
+  border-radius: 12px;
+}
+
+.card-box--hima {
+  left: 21.04%;
+  top: 37.56%;
+  width: 57.92%;
+  height: 56.66%;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-box {
+    transition: none;
+  }
+
+  .card-box:hover {
+    transform: none;
+  }
+}
+
+/* Clickable hotspots aligned with social icons in KNOW ME MORE.png (1440x225) */
+.social-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.social-hotspot {
+  position: absolute;
+  pointer-events: auto;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.social-hotspot:hover,
+.social-hotspot:focus-visible {
+  background-color: rgba(45, 133, 212, 0.16);
+  box-shadow: 0 0 18px rgba(45, 133, 212, 0.45);
+  outline: 1px solid rgba(45, 133, 212, 0.65);
+  transform: translateY(-2px);
+}
+
+.social-hotspot--instagram {
+  left: 37.78%;
+  top: 39.11%;
+  width: 4.24%;
+  height: 27.11%;
+  border-radius: 22%;
+}
+
+.social-hotspot--linkedin {
+  left: 47.71%;
+  top: 38.22%;
+  width: 4.58%;
+  height: 29.33%;
+  border-radius: 20%;
+}
+
+.social-hotspot--github {
+  left: 58.19%;
+  top: 40.89%;
+  width: 3.4%;
+  height: 22.67%;
+  border-radius: 50%;
+}
+
+/* Scale down Know Me More heading & social icons proportionally */
+#know-me-more {
+  padding: 12px 0 32px;
+}
+
+#know-me-more .section-frame {
+  width: 68%;
+  max-width: 980px;
+}
+
+@media (max-width: 768px) {
+  #know-me-more .section-frame {
+    width: 86%;
+  }
+}
+
+/* Back to top button */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--nav-border);
+  background: var(--nav-bg);
+  color: var(--accent-teal);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+  z-index: 90;
+}
+
+.back-to-top.is-shown {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  background: var(--accent-teal);
+  color: #091018;
+}
+
+@media (max-width: 768px) {
+  .nav-link {
+    font-size: 0.78rem;
+    padding: 5px 10px;
+  }
+
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 40px;
+    height: 40px;
+  }
+}
