@@ -366,7 +366,6 @@ body {
     transform: translate(5%, 7px);
   }
 }
-
 /* Clickable hotspots aligned with GitHub & Live Demo links in PROJECT.svg (1440x1326) */
 .project-hotspots {
   position: absolute;
