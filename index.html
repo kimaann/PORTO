@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+  />
+  <title>Kiman — Portfolio 2026</title>
+  <meta
+    name="description"
+    content="Portfolio of Muhammad Rifqi Rahman (Kiman) — Informatics Engineering, Universitas Negeri Semarang."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle thin lightning background across entire page -->
+  <canvas id="lightningBg" class="lightning-bg" aria-hidden="true"></canvas>
+
+  <!-- Sticky Navigation (appears when scrolling past the hero top bar) -->
+  <nav class="floating-nav" id="floatingNav" aria-label="Primary Navigation">
+    <div class="floating-nav__inner">
+      <a href="#home" class="nav-link active" data-section="home">HOME</a>
+      <a href="#about-me" class="nav-link" data-section="about-me">ABOUT ME</a>
+      <a href="#project" class="nav-link" data-section="project">PROJECT</a>
+      <a href="#publication" class="nav-link" data-section="publication">PUBLICATION</a>
+      <a href="#organizational" class="nav-link" data-section="organizational">ORGANIZATIONAL</a>
+    </div>
+  </nav>
+
+  <main class="page-wrapper">
+    <!-- 1. HOME -->
+    <section id="home" class="portfolio-section is-visible" aria-label="Home">
+      <div class="section-frame">
+        <img
+          src="porto-solid.svg"
+          alt=""
+          width="1440"
+          height="900"
+          class="porto-solid"
+          aria-hidden="true"
+          decoding="async"
+        />
+        <div class="character-wrap">
+          <img
+            src="character-stroke.png"
+            alt=""
+            width="412"
+            height="732"
+            class="hero-character-stroke"
+            aria-hidden="true"
+            decoding="async"
+          />
+          <img
+            src="character.png"
+            alt="Kiman illustration"
+            width="412"
+            height="732"
+            class="hero-character"
+            decoding="async"
+          />
+        </div>
+        <img
+          src="HOME.svg"
+          alt="Home — Portofolio 2026"
+          width="1440"
+          height="900"
+          class="section-image home-foreground"
+          decoding="async"
+        />
+        <div class="porto-hover-zone" aria-hidden="true"></div>
+        <!-- Clickable hotspots matching the top navbar inside HOME.svg -->
+        <nav class="hero-hotspots" aria-label="Hero Navigation">
+          <a href="#home" class="hotspot hotspot--home" aria-label="Home"></a>
+          <a href="#about-me" class="hotspot hotspot--about" aria-label="About Me"></a>
+          <a href="#project" class="hotspot hotspot--project" aria-label="Project"></a>
+          <a href="#publication" class="hotspot hotspot--publication" aria-label="Publication"></a>
+          <a href="#organizational" class="hotspot hotspot--organizational" aria-label="Organizational"></a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME -->
+    <section id="about-me" class="portfolio-section reveal" aria-label="About Me">
+      <div class="section-frame">
+        <img
+          src="ABOUT ME.svg"
+          alt="About Me — Hello I'm Kiman (Muhammad Rifqi Rahman)"
+          width="1440"
+          height="900"
+          class="section-image"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </section>
+
+    <!-- 3. PROJECT -->
+    <section id="project" class="portfolio-section reveal" aria-label="Project">
+      <div class="section-frame">
+        <img
+          src="PROJECT.svg"
+          alt="Featured Project — Sungai Bersih, Kopiku, S-Box Generation, Prediksi Kecanduan HP"
+          width="1440"
+          height="1326"
+          class="section-image"
+          loading="lazy"
+          decoding="async"
+        />
+
+        <!-- Lightweight hover card overlays -->
+        <div class="card-box card-box--sungai" aria-hidden="true"></div>
+        <div class="card-box card-box--kopiku" aria-hidden="true"></div>
+        <div class="card-box card-box--sbox" aria-hidden="true"></div>
+        <div class="card-box card-box--prediksi" aria-hidden="true"></div>
+
+        <div class="project-hotspots" aria-label="Project Links">
+          <a
+            href="https://github.com/kimaann/SungaiBersih"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-hotspot project-hotspot--sungai-github"
+            aria-label="Sungai Bersih GitHub"
+            title="Sungai Bersih — GitHub"
+          ></a>
+          <a
+            href="https://github.com/kimaann/go-project"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-hotspot project-hotspot--kopiku-github"
+            aria-label="Kopiku GitHub"
+            title="Kopiku — GitHub"
+          ></a>
+          <a
+            href="https://github.com/kimaann/S-BOX-project-kelompok-9"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-hotspot project-hotspot--sbox-github"
+            aria-label="S-Box Generation GitHub"
+            title="S-Box Generation — GitHub"
+          ></a>
+          <a
+            href="https://s-box-project-kelompok-9.streamlit.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-hotspot project-hotspot--sbox-demo"
+            aria-label="S-Box Generation Live Demo"
+            title="S-Box Generation — Live Demo"
+          ></a>
+          <a
+            href="https://github.com/kimaann/Project_Matdis"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-hotspot project-hotspot--prediksi-github"
+            aria-label="Prediksi Kecanduan HP GitHub"
+            title="Prediksi Kecanduan HP — GitHub"
+          ></a>
+          <a
+            href="https://prediksi-tingkat-kecanduan-hp.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-hotspot project-hotspot--prediksi-demo"
+            aria-label="Prediksi Kecanduan HP Live Demo"
+            title="Prediksi Kecanduan HP — Live Demo"
+          ></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PUBLICATION -->
+    <section id="publication" class="portfolio-section reveal" aria-label="Publication">
+      <div class="section-frame">
+        <img
+          src="PUBLICATION.svg"
+          alt="Publication — Tokopedia Mobile Accessibility (UEQ) and Phone Addiction Project Article"
+          width="1440"
+          height="293"
+          class="section-image"
+          loading="lazy"
+          decoding="async"
+        />
+
+        <!-- Lightweight hover card overlays -->
+        <div class="card-box card-box--tokopedia" aria-hidden="true"></div>
+        <div class="card-box card-box--phone-addiction" aria-hidden="true"></div>
+
+        <div class="publication-hotspots" aria-label="Publication Links">
+          <a
+            href="https://doi.org/10.62527/jitsi.6.4.519"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="publication-hotspot publication-hotspot--tokopedia"
+            aria-label="Tokopedia Mobile Accessibility (UEQ) — View Publication"
+            title="Tokopedia Mobile Accessibility (UEQ) — View"
+          ></a>
+          <a
+            href="https://www.kompasiana.com/nabilarahmawati6280/693e4636c925c4588c17c602/mahasiswa-teknik-informatika-unnes-perkenalkan-website-prediksi-tingkat-kecanduan-handphone-kepada-rsud-dr-adhyatama-mph#goog_rewarded"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="publication-hotspot publication-hotspot--phone-addiction"
+            aria-label="Phone Addiction Project Article — View Publication"
+            title="Phone Addiction Project Article — View"
+          ></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ORGANIZATIONAL -->
+    <section id="organizational" class="portfolio-section reveal" aria-label="Organizational">
+      <div class="section-frame">
+        <img
+          src="ORGANIZATIONAL.svg"
+          alt="Organizational — Screenshot 2026 and HIMA ILKOM 2025"
+          width="1440"
+          height="1885"
+          class="section-image"
+          loading="lazy"
+          decoding="async"
+        />
+
+        <!-- Lightweight hover card overlays -->
+        <div class="card-box card-box--screenshot" aria-hidden="true"></div>
+        <div class="card-box card-box--hima" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 6. KNOW ME MORE -->
+    <footer id="know-me-more" class="portfolio-section reveal" aria-label="Know Me More">
+      <div class="section-frame">
+        <img
+          src="KNOW ME MORE.svg"
+          alt="Know Me More — Instagram, LinkedIn, GitHub"
+          width="1440"
+          height="225"
+          class="section-image"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="social-hotspots" aria-label="Social Media Links">
+          <a
+            href="https://www.instagram.com/ripqii._/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-hotspot social-hotspot--instagram"
+            aria-label="Instagram"
+            title="Instagram"
+          ></a>
+          <a
+            href="https://www.linkedin.com/in/muhammad-rifqi-rahman/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-hotspot social-hotspot--linkedin"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+          ></a>
+          <a
+            href="https://github.com/kimaann?tab=overview&from=2026-12-01&to=2026-12-11"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-hotspot social-hotspot--github"
+            aria-label="GitHub"
+            title="GitHub"
+          ></a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Back to top button -->
+  <button
+    type="button"
+    id="backToTop"
+    class="back-to-top"
+    aria-label="Back to top"
+    title="Back to top"
+  >
+    ↑
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
