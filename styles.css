@@ -112,7 +112,8 @@ body {
     scroll-behavior: auto;
   }
 
-  #home .section-frame {
+  #home .section-frame,
+  .cloud-layer {
     animation: none;
   }
 
@@ -301,6 +302,69 @@ body {
 .hotspot--organizational {
   left: 71%;
   width: 11%;
+}
+
+/* Cloud / mist divider between Home and About Me */
+.cloud-divider {
+  position: relative;
+  width: 100%;
+  height: clamp(140px, 16vw, 240px);
+  margin-top: clamp(-160px, -11vw, -95px);
+  margin-bottom: clamp(-60px, -4vw, -30px);
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 28%,
+    #000 76%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 28%,
+    #000 76%,
+    transparent 100%
+  );
+}
+
+.cloud-layer {
+  position: absolute;
+  inset: 0;
+  width: 120%;
+  left: -10%;
+}
+
+.cloud-layer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cloud-layer--back {
+  animation: cloudDrift 5.2s ease-in-out infinite alternate;
+}
+
+.cloud-layer--mid {
+  animation: cloudDrift 3.6s ease-in-out infinite alternate-reverse;
+}
+
+.cloud-layer--front {
+  animation: cloudDrift 4.4s ease-in-out infinite alternate;
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translate(-5%, 7px);
+  }
+  50% {
+    transform: translate(0%, -5px);
+  }
+  100% {
+    transform: translate(5%, 7px);
+  }
 }
 
 /* Clickable hotspots aligned with GitHub & Live Demo links in PROJECT.svg (1440x1326) */
