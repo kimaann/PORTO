@@ -75,29 +75,6 @@
     document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
   });
 
-  // Cursor-spotlight vanish effect on PORTOFOLIO text in Home section
-  const homeFrame = document.querySelector("#home .section-frame");
-  const portoZone = document.querySelector(".porto-hover-zone");
-  const portoSolid = document.querySelector(".porto-solid");
-  if (homeFrame && portoZone && portoSolid) {
-    const updateMaskPosition = (e) => {
-      const rect = homeFrame.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      portoSolid.style.setProperty("--mx", `${x.toFixed(2)}%`);
-      portoSolid.style.setProperty("--my", `${y.toFixed(2)}%`);
-    };
-
-    portoZone.addEventListener("mouseenter", (e) => {
-      updateMaskPosition(e);
-      homeFrame.classList.add("is-porto-hovered");
-    });
-    portoZone.addEventListener("mousemove", updateMaskPosition);
-    portoZone.addEventListener("mouseleave", () => {
-      homeFrame.classList.remove("is-porto-hovered");
-    });
-  }
-
   // Subtle thin lightning background across the entire page (0% CPU when idle)
   const canvas = document.getElementById("lightningBg");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

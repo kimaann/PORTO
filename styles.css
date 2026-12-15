@@ -183,7 +183,7 @@ body {
   color: #091018;
 }
 
-/* Interactive PORTOFOLIO cursor-spotlight vanish-to-outline effect */
+/* Solid PORTOFOLIO layer behind the character */
 .porto-solid {
   position: absolute;
   inset: 0;
@@ -193,8 +193,6 @@ body {
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
-  --mx: 50%;
-  --my: 54%;
 }
 
 .character-wrap {
@@ -228,32 +226,6 @@ body {
 .home-foreground {
   position: relative;
   z-index: 3;
-}
-
-.porto-hover-zone {
-  position: absolute;
-  left: 7.5%;
-  top: 47.5%;
-  width: 85%;
-  height: 15%;
-  z-index: 4;
-}
-
-#home .section-frame.is-porto-hovered .porto-solid {
-  -webkit-mask-image: radial-gradient(
-    circle clamp(65px, 8.5vw, 125px) at var(--mx) var(--my),
-    transparent 0%,
-    transparent 48%,
-    rgba(0, 0, 0, 0.45) 74%,
-    #000 100%
-  );
-  mask-image: radial-gradient(
-    circle clamp(65px, 8.5vw, 125px) at var(--mx) var(--my),
-    transparent 0%,
-    transparent 48%,
-    rgba(0, 0, 0, 0.45) 74%,
-    #000 100%
-  );
 }
 
 /* Clickable hotspots aligned with the baked-in navbar in HOME.png (1440x900) */
