@@ -646,7 +646,32 @@ body {
   color: #091018;
 }
 
+/* Mobile Auto-Layout (hidden on desktop) */
+.mobile-layout {
+  display: none;
+}
+
 @media (max-width: 768px) {
+  .desktop-frame {
+    display: none;
+  }
+
+  .mobile-layout {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 32px 20px;
+    gap: 20px;
+  }
+
+  .text-teal {
+    color: var(--accent-teal);
+  }
+
+  .mobile-center {
+    text-align: center;
+  }
+
   .nav-link {
     font-size: 0.78rem;
     padding: 5px 10px;
@@ -657,5 +682,335 @@ body {
     bottom: 16px;
     width: 40px;
     height: 40px;
+  }
+
+  /* Mobile Home */
+  .mobile-home {
+    padding: 16px 16px 0;
+    min-height: 82svh;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .mobile-top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+    width: 100%;
+    padding: 6px 0;
+  }
+
+  .mobile-top-nav a {
+    font-family: "Anton", sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .mobile-hero-stage {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: heroPopUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .mobile-hero-title {
+    font-family: "Anton", sans-serif;
+    font-size: clamp(3rem, 15vw, 4.75rem);
+    letter-spacing: 0.03em;
+    line-height: 0.95;
+    color: #ffffff;
+    text-align: center;
+  }
+
+  .mobile-hero-year {
+    align-self: flex-end;
+    margin-right: 4%;
+    font-family: "Anton", sans-serif;
+    font-size: 1.5rem;
+    color: #8fa3b8;
+    margin-top: 2px;
+  }
+
+  .mobile-hero-character {
+    position: relative;
+    width: min(72vw, 290px);
+    aspect-ratio: 412 / 732;
+    margin-top: -14px;
+  }
+
+  .mobile-char-stroke,
+  .mobile-char-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .mobile-char-stroke {
+    opacity: 0.92;
+  }
+
+  .cloud-divider {
+    height: 96px;
+    margin-top: -54px;
+    margin-bottom: -22px;
+  }
+
+  /* Mobile About Me */
+  .mobile-about-heading {
+    font-family: "Anton", sans-serif;
+    font-size: 2.35rem;
+    letter-spacing: 0.03em;
+    text-align: center;
+    line-height: 1.15;
+  }
+
+  .kiman-badge {
+    display: inline-block;
+    background: var(--accent-teal);
+    color: #091018;
+    padding: 2px 12px;
+    border-radius: 6px;
+    box-shadow: 4px 4px 0 #000000;
+  }
+
+  .mobile-portrait-card {
+    width: 100%;
+    max-width: 340px;
+    align-self: center;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(45, 133, 212, 0.25);
+  }
+
+  .mobile-portrait-img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .mobile-bio {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .mobile-skill-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mobile-subhead {
+    font-family: "Anton", sans-serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.04em;
+  }
+
+  .mobile-icon-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mobile-icon-row img {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .mobile-study-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 6px;
+  }
+
+  .mobile-study-label {
+    font-family: "Anton", sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+  }
+
+  .mobile-study-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mobile-unnes-logo {
+    width: 44px;
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  .mobile-study-major {
+    font-family: "Anton", sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+  }
+
+  .mobile-study-univ {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* Shared Mobile Section Titles & Cards */
+  .mobile-section-title {
+    font-family: "Anton", sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 0.03em;
+    text-align: center;
+  }
+
+  .mobile-cards-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+  }
+
+  .mobile-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 14px;
+    background: rgba(20, 35, 50, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .mobile-card:hover,
+  .mobile-card:active {
+    transform: translateY(-3px);
+    border-color: rgba(45, 133, 212, 0.55);
+    box-shadow: 0 10px 24px rgba(45, 133, 212, 0.22);
+  }
+
+  .mobile-card-thumb {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+  }
+
+  .mobile-card-title {
+    font-family: "Anton", sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+  }
+
+  .mobile-card-desc,
+  .mobile-card-meta {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .mobile-card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 4px;
+  }
+
+  .mobile-card-links a {
+    color: var(--accent-teal);
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .mobile-many-more {
+    font-family: "Anton", sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 4px;
+  }
+
+  /* Mobile Organizational */
+  .mobile-org-hero {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+  }
+
+  .mobile-org-grid {
+    display: grid;
+    gap: 8px;
+  }
+
+  .mobile-org-grid--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mobile-org-grid img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+  }
+
+  /* Mobile Know Me More */
+  .mobile-know-me {
+    align-items: center;
+    padding: 20px 20px 36px;
+    gap: 16px;
+  }
+
+  .mobile-know-title {
+    font-family: "Anton", sans-serif;
+    font-size: 1.9rem;
+    letter-spacing: 0.03em;
+  }
+
+  .mobile-social-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .mobile-social-btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .mobile-social-btn--round {
+    border-radius: 50%;
+  }
+
+  .mobile-social-btn img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .mobile-social-btn:hover,
+  .mobile-social-btn:active {
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(45, 133, 212, 0.45);
   }
 }

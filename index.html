@@ -37,7 +37,7 @@
   <main class="page-wrapper">
     <!-- 1. HOME -->
     <section id="home" class="portfolio-section is-visible" aria-label="Home">
-      <div class="section-frame">
+      <div class="section-frame desktop-frame">
         <img
           src="porto-solid.svg"
           alt=""
@@ -84,6 +84,25 @@
           <a href="#organizational" class="hotspot hotspot--organizational" aria-label="Organizational"></a>
         </nav>
       </div>
+
+      <!-- Mobile Auto-Layout: Home -->
+      <div class="mobile-layout mobile-home">
+        <nav class="mobile-top-nav" aria-label="Mobile Navigation">
+          <a href="#home">HOME</a>
+          <a href="#about-me">ABOUT ME</a>
+          <a href="#project">PROJECT</a>
+          <a href="#publication">PUBLICATION</a>
+          <a href="#organizational">ORGANIZATIONAL</a>
+        </nav>
+        <div class="mobile-hero-stage">
+          <h1 class="mobile-hero-title">PORTOFOLIO</h1>
+          <span class="mobile-hero-year">2026</span>
+          <div class="mobile-hero-character">
+            <img src="character-stroke.png" alt="" class="mobile-char-stroke" aria-hidden="true" />
+            <img src="character.png" alt="Kiman illustration" class="mobile-char-img" />
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Cloud mist transition between Home and About Me -->
@@ -115,7 +134,7 @@
     </div>
     <!-- 2. ABOUT ME -->
     <section id="about-me" class="portfolio-section reveal" aria-label="About Me">
-      <div class="section-frame">
+      <div class="section-frame desktop-frame">
         <img
           src="ABOUT ME.svg"
           alt="About Me — Hello I'm Kiman (Muhammad Rifqi Rahman)"
@@ -126,11 +145,62 @@
           decoding="async"
         />
       </div>
+
+      <!-- Mobile Auto-Layout: About Me -->
+      <div class="mobile-layout mobile-about">
+        <h2 class="mobile-about-heading">
+          HELLO I'M <span class="kiman-badge">KIMAN</span>
+        </h2>
+
+        <div class="mobile-portrait-card">
+          <img src="assets/portrait.webp" alt="Muhammad Rifqi Rahman" class="mobile-portrait-img" loading="lazy" />
+        </div>
+
+        <p class="mobile-bio">
+          Hi, I'm Muhammad Rifqi Rahman who called <span class="text-teal">Rifqi</span> or <span class="text-teal">Kiman</span>. I'm someone who enjoys exploring new ideas, understanding how things work, and finding solutions to challenges. I approach every opportunity with curiosity, creativity, and a strong sense of responsibility. I believe that learning goes beyond simply knowing something; it's about exploring deeper, gaining new perspectives, and continuously improving myself. I'm always open to new experiences and challenges that help me grow both personally and professionally.
+        </p>
+
+        <div class="mobile-skill-group">
+          <h3 class="mobile-subhead"><span class="text-teal">PROGRAMMING</span> LANGUAGE</h3>
+          <div class="mobile-icon-row">
+            <img src="assets/about_6.webp" alt="Python" loading="lazy" />
+            <img src="assets/about_10.webp" alt="Go" loading="lazy" />
+            <img src="assets/about_8.webp" alt="JavaScript" loading="lazy" />
+            <img src="assets/about_7.webp" alt="HTML5" loading="lazy" />
+            <img src="assets/about_9.webp" alt="CSS3" loading="lazy" />
+            <img src="assets/about_14.webp" alt="PHP" loading="lazy" />
+            <img src="assets/about_11.webp" alt="SQL" loading="lazy" />
+            <img src="assets/about_5.webp" alt="C++" loading="lazy" />
+            <img src="assets/about_13.webp" alt="FastAPI" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="mobile-skill-group">
+          <h3 class="mobile-subhead"><span class="text-teal">SOFTWARE</span> SKILLS</h3>
+          <div class="mobile-icon-row">
+            <img src="assets/about_1.webp" alt="CapCut" loading="lazy" />
+            <img src="assets/about_2.webp" alt="VS Code" loading="lazy" />
+            <img src="assets/about_3.webp" alt="Figma" loading="lazy" />
+            <img src="assets/about_4.webp" alt="Canva" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="mobile-study-card">
+          <p class="mobile-study-label"><span class="text-teal">CURRENTLY STUDY</span> AT</p>
+          <div class="mobile-study-row">
+            <img src="assets/about_12.webp" alt="UNNES" class="mobile-unnes-logo" loading="lazy" />
+            <div>
+              <div class="mobile-study-major">INFORMATICS ENGINEERING</div>
+              <div class="mobile-study-univ">Universitas Negeri Semarang</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 3. PROJECT -->
     <section id="project" class="portfolio-section reveal" aria-label="Project">
-      <div class="section-frame">
+      <div class="section-frame desktop-frame">
         <img
           src="PROJECT.svg"
           alt="Featured Project — Sungai Bersih, Kopiku, S-Box Generation, Prediksi Kecanduan HP"
@@ -198,11 +268,64 @@
           ></a>
         </div>
       </div>
+
+      <!-- Mobile Auto-Layout: Project -->
+      <div class="mobile-layout mobile-project">
+        <h2 class="mobile-section-title">FEATURED <span class="text-teal">PROJECT</span></h2>
+        <div class="mobile-cards-stack">
+          <article class="mobile-card">
+            <img src="assets/proj_0.webp" alt="Sungai Bersih" class="mobile-card-thumb" loading="lazy" />
+            <h3 class="mobile-card-title">SUNGAI BERSIH</h3>
+            <p class="mobile-card-desc">
+              sungai bersih mengajak pemain menyusuri sungai dengan perahu, memungut sampah, lalu memilahnya ke organik, anorganik, atau b3 sebelum waktu habis. sambil memilah, pemain juga harus menghindari rintangan dan menjaga kejernihan sungai sampai garis akhir.
+            </p>
+            <div class="mobile-card-links">
+              <a href="https://github.com/kimaann/SungaiBersih" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="mobile-card">
+            <img src="assets/proj_1.webp" alt="Kopiku" class="mobile-card-thumb" loading="lazy" />
+            <h3 class="mobile-card-title">KOPIKU</h3>
+            <p class="mobile-card-desc">
+              kopiku adalah aplikasi web untuk coffee shop yang menggabungkan pemesanan online dengan program poin loyalitas. pelanggan bisa melihat menu, memasukkan pesanan ke keranjang, checkout, memantau riwayat pesanan, dan mengumpulkan poin. akses dibedakan untuk pelanggan, kasir, dan admin.
+            </p>
+            <div class="mobile-card-links">
+              <a href="https://github.com/kimaann/go-project" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="mobile-card">
+            <img src="assets/proj_2.webp" alt="S-Box Generation" class="mobile-card-thumb" loading="lazy" />
+            <h3 class="mobile-card-title">S-BOX GENERATION USING REINFORCEMENT LEARNING (PPO)</h3>
+            <p class="mobile-card-desc">
+              proyek ini memanfaatkan reinforcement learning, yaitu proximal policy optimization (ppo), untuk membangkitkan s-box, komponen substitusi yang memberi sifat non-linear pada cipher seperti aes. kualitas s-box yang dihasilkan diukur dengan metrik kriptografi dan ditampilkan lewat aplikasi web interaktif.
+            </p>
+            <div class="mobile-card-links">
+              <a href="https://github.com/kimaann/S-BOX-project-kelompok-9" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://s-box-project-kelompok-9.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+            </div>
+          </article>
+
+          <article class="mobile-card">
+            <img src="assets/proj_3.webp" alt="Prediksi Kecanduan HP" class="mobile-card-thumb" loading="lazy" />
+            <h3 class="mobile-card-title">PREDIKSI KECANDUAN HP</h3>
+            <p class="mobile-card-desc">
+              aplikasi web yang memperkirakan tingkat kecanduan hp dari kebiasaan sehari-hari. pengguna cukup mengisi tujuh indikator, lalu model machine learning menganalisisnya dan menampilkan prediksi.
+            </p>
+            <div class="mobile-card-links">
+              <a href="https://github.com/kimaann/Project_Matdis" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://prediksi-tingkat-kecanduan-hp.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+            </div>
+          </article>
+        </div>
+        <p class="mobile-many-more">AND MANY MORE</p>
+      </div>
     </section>
 
     <!-- 4. PUBLICATION -->
     <section id="publication" class="portfolio-section reveal" aria-label="Publication">
-      <div class="section-frame">
+      <div class="section-frame desktop-frame">
         <img
           src="PUBLICATION.svg"
           alt="Publication — Tokopedia Mobile Accessibility (UEQ) and Phone Addiction Project Article"
@@ -236,11 +359,37 @@
           ></a>
         </div>
       </div>
+
+      <!-- Mobile Auto-Layout: Publication -->
+      <div class="mobile-layout mobile-publication">
+        <h2 class="mobile-section-title"><span class="text-teal">PUBLICATION</span></h2>
+        <div class="mobile-cards-stack">
+          <article class="mobile-card">
+            <h3 class="mobile-card-title">TOKOPEDIA MOBILE ACCESSIBILITY (UEQ)</h3>
+            <p class="mobile-card-meta">Co-Author | JITSI Vol. 6 No. 4, Desember 2025</p>
+            <div class="mobile-card-links">
+              <a href="https://doi.org/10.62527/jitsi.6.4.519" target="_blank" rel="noopener noreferrer">View</a>
+            </div>
+          </article>
+
+          <article class="mobile-card">
+            <h3 class="mobile-card-title">PHONE ADDICTION PROJECT ARTICLE</h3>
+            <p class="mobile-card-meta">Kompasiana | December 2025</p>
+            <div class="mobile-card-links">
+              <a
+                href="https://www.kompasiana.com/nabilarahmawati6280/693e4636c925c4588c17c602/mahasiswa-teknik-informatika-unnes-perkenalkan-website-prediksi-tingkat-kecanduan-handphone-kepada-rsud-dr-adhyatama-mph#goog_rewarded"
+                target="_blank"
+                rel="noopener noreferrer"
+              >View</a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <!-- 5. ORGANIZATIONAL -->
     <section id="organizational" class="portfolio-section reveal" aria-label="Organizational">
-      <div class="section-frame">
+      <div class="section-frame desktop-frame">
         <img
           src="ORGANIZATIONAL.svg"
           alt="Organizational — Screenshot 2026 and HIMA ILKOM 2025"
@@ -255,11 +404,39 @@
         <div class="card-box card-box--screenshot" aria-hidden="true"></div>
         <div class="card-box card-box--hima" aria-hidden="true"></div>
       </div>
+
+      <!-- Mobile Auto-Layout: Organizational -->
+      <div class="mobile-layout mobile-organizational">
+        <h2 class="mobile-section-title"><span class="text-teal">ORGANIZATIONAL</span></h2>
+        <div class="mobile-cards-stack">
+          <article class="mobile-card mobile-org-card">
+            <div class="mobile-org-grid mobile-org-grid--2">
+              <img src="assets/org_0.webp" alt="Screenshot 2026 Video Profile" loading="lazy" />
+              <img src="assets/org_1.webp" alt="Screenshot 2026 Team" loading="lazy" />
+            </div>
+            <h3 class="mobile-card-title mobile-center">SCREENSHOT 2026</h3>
+            <p class="mobile-card-meta mobile-center">Video Profile Producer And Expert Staff Fotosin At SCREENSHOT ILKOM UNNES</p>
+          </article>
+
+          <article class="mobile-card mobile-org-card">
+            <img src="assets/org_7.webp" alt="HIMA ILKOM 2025 Full Team" class="mobile-org-hero" loading="lazy" />
+            <div class="mobile-org-grid mobile-org-grid--2">
+              <img src="assets/org_6.webp" alt="HIMA ILKOM 2025" loading="lazy" />
+              <img src="assets/org_5.webp" alt="HIMA ILKOM 2025" loading="lazy" />
+              <img src="assets/org_4.webp" alt="HIMA ILKOM 2025" loading="lazy" />
+              <img src="assets/org_3.webp" alt="HIMA ILKOM 2025" loading="lazy" />
+            </div>
+            <img src="assets/org_2.webp" alt="HIMA ILKOM 2025" class="mobile-org-hero" loading="lazy" />
+            <h3 class="mobile-card-title mobile-center">HIMA ILKOM 2025</h3>
+            <p class="mobile-card-meta mobile-center">Expert Staff KOMINFO, Vice Coordinator PDD CSS, Equipment Coordinator INTERFACE, And Coordinator PDD Lentera Kasih At HIMA ILKOM UNNES</p>
+          </article>
+        </div>
+      </div>
     </section>
 
     <!-- 6. KNOW ME MORE -->
     <footer id="know-me-more" class="portfolio-section reveal" aria-label="Know Me More">
-      <div class="section-frame">
+      <div class="section-frame desktop-frame">
         <img
           src="KNOW ME MORE.svg"
           alt="Know Me More — Instagram, LinkedIn, GitHub"
@@ -294,6 +471,40 @@
             aria-label="GitHub"
             title="GitHub"
           ></a>
+        </div>
+      </div>
+
+      <!-- Mobile Auto-Layout: Know Me More -->
+      <div class="mobile-layout mobile-know-me">
+        <h2 class="mobile-know-title">Know <span class="text-teal">Me</span> More</h2>
+        <div class="mobile-social-row">
+          <a
+            href="https://www.instagram.com/ripqii._/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mobile-social-btn"
+            aria-label="Instagram"
+          >
+            <img src="assets/social_0.webp" alt="Instagram" loading="lazy" />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/muhammad-rifqi-rahman/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mobile-social-btn"
+            aria-label="LinkedIn"
+          >
+            <img src="assets/social_1.webp" alt="LinkedIn" loading="lazy" />
+          </a>
+          <a
+            href="https://github.com/kimaann?tab=overview&from=2026-12-01&to=2026-12-11"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mobile-social-btn mobile-social-btn--round"
+            aria-label="GitHub"
+          >
+            <img src="assets/social_2.webp" alt="GitHub" loading="lazy" />
+          </a>
         </div>
       </div>
     </footer>
