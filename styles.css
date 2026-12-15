@@ -526,6 +526,11 @@ body {
   border-radius: 12px;
 }
 
+.card-box--link {
+  display: block;
+  cursor: pointer;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card-box {
     transition: none;
@@ -878,6 +883,12 @@ body {
     background: rgba(20, 35, 50, 0.28);
     border: 1px solid rgba(255, 255, 255, 0.08);
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .mobile-card--link {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
   }
 
   .mobile-card:hover,
