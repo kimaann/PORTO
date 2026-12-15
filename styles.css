@@ -240,6 +240,7 @@ body {
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
+  transform-origin: 63% 14%;
   animation: kimanGlitch 4.2s steps(1, end) infinite;
   will-change: transform, opacity;
 }
